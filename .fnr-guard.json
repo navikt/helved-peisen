@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/navikt/fnr-guard/main/schema/fnr-guard.schema.json",
+  "versjon": 1,
+  "roots": [
+    "."
+  ],
+  "include": [
+    "**"
+  ],
+  "exclude": [
+    {
+      "mønster": "**/.next/**",
+      "begrunnelse": "Byggeresultat generert av Next.js"
+    },
+    {
+      "mønster": "**/build/**",
+      "begrunnelse": "Byggeresultat generert av prosjektet"
+    },
+    {
+      "mønster": "**/node_modules/**",
+      "begrunnelse": "Tredjepartskode installert av npm"
+    }
+  ],
+  "ekstraBlokkerteTyper": [],
+  "pdf": true,
+  "maksFilstørrelseKb": 2048,
+  "manglendeNode": "stopp"
+}
