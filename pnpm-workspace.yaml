@@ -29,6 +29,8 @@ minimumReleaseAgeExclude:
   - next@16.4.1
   - zod@4.6.6
   - undici@8.12.2
+  - minimatch@11.0.1
+  - next@16.4.5
 
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
@@ -39,6 +41,7 @@ onlyBuiltDependencies:
 overrides:
   '@vitest/mocker@>=5.0.0-beta.1 <5.0.3': ^5.0.3
   '@vitest/mocker@>=5.0.0-rc.2 <5.0.3': ^5.0.3
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
 
 packages:
   - .
