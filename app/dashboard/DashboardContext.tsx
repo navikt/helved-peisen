@@ -65,7 +65,6 @@ export const DashboardProvider: React.FC<PropsWithChildren> = ({ children }) => 
             }
             setDashboard(await response.json())
         } catch (error) {
-            console.error(error)
             setDashboard({
                 data: null,
                 error: 'Klarte ikke hente dashboard',
