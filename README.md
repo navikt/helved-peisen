@@ -32,6 +32,13 @@ docker build --pull -t helved-peisen:check .
 trivy image helved-peisen:check
 ```
 
+## Deploy
+
+Push til `main` bygger og deployer automatisk til både dev og prod.
+
+Du kan også deploye manuelt fra GitHub: Gå til **Actions** → **Build, push, and deploy** → **Run workflow**,
+velg branch og miljø. Til dev kan du deploye fra hvilken som helst branch. Prod deployes kun fra `main`.
+
 ## Kjøring lokalt
 
 ### Med data fra `gcp-dev`
