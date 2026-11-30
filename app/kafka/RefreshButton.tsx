@@ -4,10 +4,17 @@ import { ArrowsCirclepathIcon } from '@navikt/aksel-icons'
 import { MessagesContext } from './MessagesContext.tsx'
 
 export const RefreshButton = () => {
-    const { loading, fetchMessages } = useContext(MessagesContext)
+    const { loading, refreshing, fetchMessages } = useContext(MessagesContext)
+    const busy = loading || refreshing
     return (
-        <Button size="small" variant={loading ? 'secondary' : 'secondary-neutral'} onClick={() => fetchMessages()}>
-            {loading ? <Loader size="xsmall" /> : <ArrowsCirclepathIcon />}
+        <Button
+            size="small"
+            variant={busy ? 'secondary' : 'secondary-neutral'}
+            onClick={() => fetchMessages()}
+            aria-label={busy ? 'Henter meldinger' : 'Oppdater meldinger'}
+            aria-busy={busy}
+        >
+            {busy ? <Loader size="xsmall" /> : <ArrowsCirclepathIcon aria-hidden />}
         </Button>
     )
 }

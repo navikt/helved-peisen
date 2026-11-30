@@ -111,9 +111,9 @@ export const MessagesTable: React.FC<Props> = ({ messages, totalMessages }) => {
                     size="small"
                 >
                     <TableBody>
-                        {messages.map((message, i) => (
+                        {messages.map((message) => (
                             <MessageTableRow
-                                key={`${message.key}-${message.topic_name}-${message.partition}-${message.offset}-${i}`}
+                                key={`${message.key}-${message.topic_name}-${message.partition}-${message.offset}`}
                                 message={message}
                             />
                         ))}

@@ -17,7 +17,7 @@ export const LiveButton = () => {
     useEffect(() => {
         if (isLive) {
             const onFetch = () => {
-                fetchMessages()
+                void fetchMessages({ silent: true })
             }
             const id = setInterval(onFetch, 2500)
             return () => {

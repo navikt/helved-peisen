@@ -4,7 +4,9 @@ import { LiveButton } from './LiveButton'
 import { MessagesContext } from './MessagesContext.tsx'
 import { type PropsWithChildren } from 'react'
 
-const FakeMessagesContextProvider: React.FC<PropsWithChildren & { onFetchMessages: () => Promise<void> }> = ({
+const FakeMessagesContextProvider: React.FC<
+    PropsWithChildren & { onFetchMessages: (options?: { silent?: boolean }) => Promise<void> }
+> = ({
     children,
     onFetchMessages,
 }) => {
@@ -12,6 +14,7 @@ const FakeMessagesContextProvider: React.FC<PropsWithChildren & { onFetchMessage
         <MessagesContext.Provider
             value={{
                 loading: false,
+                refreshing: false,
                 messages: null,
                 fetchMessages: onFetchMessages,
             }}
@@ -22,15 +25,15 @@ const FakeMessagesContextProvider: React.FC<PropsWithChildren & { onFetchMessage
 }
 
 describe('LiveButton', () => {
-    it('fetches additional messages on an interval', () => {
+    it('fetches additional messages silently on an interval', () => {
         vi.useFakeTimers()
 
-        let fetches = 0
+        const calls: unknown[] = []
 
         render(
             <FakeMessagesContextProvider
-                onFetchMessages={async () => {
-                    fetches = fetches + 1
+                onFetchMessages={async (options) => {
+                    calls.push(options)
                 }}
             >
                 <LiveButton />
@@ -41,13 +44,13 @@ describe('LiveButton', () => {
 
         fireEvent.click(button)
         vi.advanceTimersByTime(2500)
-        expect(fetches).toBe(1)
+        expect(calls).toEqual([{ silent: true }])
         vi.advanceTimersByTime(2500)
-        expect(fetches).toBe(2)
+        expect(calls).toHaveLength(2)
 
         fireEvent.click(button)
         vi.advanceTimersByTime(2500)
-        expect(fetches).toBe(2)
+        expect(calls).toHaveLength(2)
 
         vi.useRealTimers()
     })
