@@ -7,6 +7,9 @@ import { usePathname } from 'next/navigation'
 import { InternalHeader, Link } from '@navikt/ds-react'
 import { InternalHeaderTitle } from '@navikt/ds-react/InternalHeader'
 import { UserMenu } from '@/app/UserMenu.tsx'
+import { ChristmasLights } from '@/app/ChristmasLights.tsx'
+import { ChristmasSnow } from '@/app/ChristmasSnow.tsx'
+import { useChristmasTheme } from '@/app/ChristmasThemeProvider.tsx'
 
 import logo from '@/public/logo.png'
 
@@ -121,8 +124,9 @@ function TabLink({ children, href }: { children: ReactNode; href: string }) {
 }
 
 export function Header() {
+    const christmasTheme = useChristmasTheme()
     return (
-        <InternalHeader>
+        <InternalHeader className="relative">
             <InternalHeaderTitle as="h1">
                 <span className="flex gap-2">
                     <Image src={logo.src} alt="" height={0} width={0} style={{ width: 'auto', height: '24px' }} />
@@ -143,6 +147,12 @@ export function Header() {
                 </div>
             </div>
             <UserMenu />
+            {christmasTheme.enabled && (
+                <>
+                    <ChristmasLights />
+                    <ChristmasSnow />
+                </>
+            )}
         </InternalHeader>
     )
 }
