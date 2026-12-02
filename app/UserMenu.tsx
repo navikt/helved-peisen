@@ -13,7 +13,7 @@ export const UserMenu: React.FC = () => {
     const christmasTheme = useChristmasTheme()
 
     if (!user) {
-        return null
+        return <></>
     }
 
     return (
