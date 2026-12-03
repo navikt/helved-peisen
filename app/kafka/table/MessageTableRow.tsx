@@ -125,17 +125,14 @@ const RowContents: React.FC<Props> = ({ message }) => {
                                 <RemigrateButton message={message} disabled={!isAdmin} />
                             </>
                         )}
-                        {message.topic_name === 'teamdagpenger.utbetaling.v1' && (
+                        {[
+                            'teamdagpenger.utbetaling.v1',
+                            'tilleggsstonader.utbetaling.v1',
+                            'aap.utbetaling.v1',
+                        ].includes(message.topic_name) && (
                             <ResendMessageButton
                                 message={message}
-                                label="Send inn dagpengeutbetaling på nytt"
-                                disabled={!isAdmin}
-                            />
-                        )}
-                        {message.topic_name === 'tilleggsstonader.utbetaling.v1' && (
-                            <ResendMessageButton
-                                message={message}
-                                label="Send inn tilleggsstønaderutbetaling på nytt"
+                                label="Send inn utbetaling på nytt"
                                 disabled={!isAdmin}
                             />
                         )}
