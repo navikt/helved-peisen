@@ -12,6 +12,7 @@ import { ActionMenuContent, ActionMenuItem, ActionMenuTrigger } from '@navikt/ds
 import { MenuElipsisVerticalIcon } from '@navikt/aksel-icons'
 import { GrafanaTraceLink } from '@/components/GrafanaTraceLink.tsx'
 import { SakLink } from '@/app/kafka/table/SakLink.tsx'
+import { SakLinkForStatus, useStatusSakLookup } from '@/app/kafka/table/SakLinkForStatus.tsx'
 import { AddKvitteringButton } from './actionMenu/AddKvitteringButton'
 import { FlyttTilUtbetalingerButton } from '@/app/kafka/table/actionMenu/FlyttTilUtbetalingerButton.tsx'
 import { TombstoneUtbetalingButton } from '@/app/kafka/table/actionMenu/TombstoneUtbetalingButton.tsx'
@@ -68,6 +69,8 @@ const RowContents: React.FC<Props> = ({ message }) => {
     const user = useUser()
     const isAdmin = user?.isAdmin ?? false
     const fagsystemHeader = message.headers?.find((header) => header.key === 'fagsystem')?.value
+    const statusKey = message.topic_name === 'helved.status.v1' ? message.key : null
+    const { lookup, onOpenChange } = useStatusSakLookup(statusKey)
 
     return (
         <>
@@ -95,7 +98,7 @@ const RowContents: React.FC<Props> = ({ message }) => {
             <TableDataCell>{message.partition}</TableDataCell>
             <TableDataCell>{message.offset}</TableDataCell>
             <TableDataCell>
-                <ActionMenu>
+                <ActionMenu onOpenChange={statusKey ? onOpenChange : undefined}>
                     <ActionMenuTrigger>
                         <Button
                             variant="tertiary-neutral"
@@ -104,7 +107,7 @@ const RowContents: React.FC<Props> = ({ message }) => {
                         />
                     </ActionMenuTrigger>
                     <ActionMenuContent>
-                        <SakLink message={message} />
+                        {statusKey ? <SakLinkForStatus lookup={lookup} /> : <SakLink message={message} />}
                         {message.topic_name === 'helved.oppdrag.v1' && (
                             <>
                                 <AddKvitteringButton message={message} disabled={!isAdmin} />
