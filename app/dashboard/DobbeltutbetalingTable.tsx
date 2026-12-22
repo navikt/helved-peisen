@@ -2,8 +2,7 @@ import { Alert, Link, Skeleton } from '@navikt/ds-react'
 import { Table, TableBody, TableDataCell, TableHeader, TableHeaderCell, TableRow } from '@navikt/ds-react/Table'
 import type { DashboardResponse } from '@/app/dashboard/types.ts'
 import { HåndterDobbeltutbetalingButton } from '@/app/dashboard/HåndterDobbeltutbetalingButton.tsx'
-
-const statusTopic = 'helved.status.v1'
+import { tilFagsystem } from '@/lib/sak-url.ts'
 
 type Props = {
     dobbeltutbetalinger: DashboardResponse['dobbeltutbetalinger']
@@ -23,6 +22,8 @@ export const DobbeltutbetalingTable: React.FC<Props> = ({ dobbeltutbetalinger, o
         <Table size="small">
             <TableHeader>
                 <TableRow>
+                    <TableHeaderCell>SakId</TableHeaderCell>
+                    <TableHeaderCell>Fagsystem</TableHeaderCell>
                     <TableHeaderCell>BehandlingId</TableHeaderCell>
                     <TableHeaderCell>Klassekode</TableHeaderCell>
                     <TableHeaderCell>Fom</TableHeaderCell>
@@ -34,14 +35,22 @@ export const DobbeltutbetalingTable: React.FC<Props> = ({ dobbeltutbetalinger, o
             </TableHeader>
             <TableBody className="animate-fade-in">
                 {dobbeltutbetalinger.map((kandidat) => {
-                    const nøkkel = `${kandidat.behandlingId}-${kandidat.klassekode}-${kandidat.fom}-${kandidat.tom}`
+                    const nøkkel = `${kandidat.sakId}-${kandidat.fagsystem}-${kandidat.behandlingId}-${kandidat.klassekode}-${kandidat.fom}-${kandidat.tom}`
                     return (
                         <TableRow key={nøkkel}>
                             <TableDataCell>
-                                <Link href={`/kafka?topics=${statusTopic}&value=${kandidat.behandlingId}`}>
-                                    {kandidat.behandlingId}
-                                </Link>
+                                {kandidat.sakId && kandidat.fagsystem ? (
+                                    <Link
+                                        href={`/sak?sakId=${encodeURIComponent(kandidat.sakId)}&fagsystem=${tilFagsystem(kandidat.fagsystem)}`}
+                                    >
+                                        {kandidat.sakId}
+                                    </Link>
+                                ) : (
+                                    kandidat.sakId
+                                )}
                             </TableDataCell>
+                            <TableDataCell>{kandidat.fagsystem}</TableDataCell>
+                            <TableDataCell>{kandidat.behandlingId}</TableDataCell>
                             <TableDataCell>{kandidat.klassekode}</TableDataCell>
                             <TableDataCell>{kandidat.fom}</TableDataCell>
                             <TableDataCell>{kandidat.tom}</TableDataCell>
@@ -66,6 +75,8 @@ export const DobbeltUtbetalingTableSkeleton = () => {
         <Table size="small">
             <TableHeader>
                 <TableRow>
+                    <TableHeaderCell>SakId</TableHeaderCell>
+                    <TableHeaderCell>Fagsystem</TableHeaderCell>
                     <TableHeaderCell>BehandlingId</TableHeaderCell>
                     <TableHeaderCell>Klassekode</TableHeaderCell>
                     <TableHeaderCell>Fom</TableHeaderCell>
@@ -78,6 +89,12 @@ export const DobbeltUtbetalingTableSkeleton = () => {
             <TableBody>
                 {new Array(2).fill(0).map((_, i) => (
                     <TableRow key={i}>
+                        <TableDataCell>
+                            <Skeleton />
+                        </TableDataCell>
+                        <TableDataCell>
+                            <Skeleton />
+                        </TableDataCell>
                         <TableDataCell>
                             <Skeleton />
                         </TableDataCell>

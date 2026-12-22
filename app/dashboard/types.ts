@@ -19,6 +19,8 @@ export type DobbeltUtbetaling = {
     klassekode: string
     fom: string
     tom: string
+    sakId: string
+    fagsystem: string
     beløp: number
     kilder: {
         [key: string]: {

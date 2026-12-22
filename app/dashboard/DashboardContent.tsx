@@ -35,9 +35,9 @@ export const DashboardContent: React.FC = () => {
     }
 
     const dobbeltutbetalinger = dashboard.data.dobbeltutbetalinger.filter(
-        (utbetaling) =>
+        (kandidat) =>
             !håndterteNøkler.has(
-                `${utbetaling.behandlingId}-${utbetaling.klassekode}-${utbetaling.fom}-${utbetaling.tom}`
+                `${kandidat.sakId}-${kandidat.fagsystem}-${kandidat.behandlingId}-${kandidat.klassekode}-${kandidat.fom}-${kandidat.tom}`
             )
     )
 

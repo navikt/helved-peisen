@@ -23,7 +23,9 @@ export const HåndterDobbeltutbetalingButton: React.FC<Props> = ({ kandidat, onH
             kandidat.behandlingId,
             kandidat.klassekode,
             kandidat.fom,
-            kandidat.tom
+            kandidat.tom,
+            kandidat.sakId,
+            kandidat.fagsystem
         )
         setLoading(false)
 

@@ -10,11 +10,13 @@ export async function håndterDobbeltutbetaling(
     behandlingId: string,
     klassekode: string,
     fom: string,
-    tom: string
+    tom: string,
+    sakId: string,
+    fagsystem: string
 ): Promise<ServerActionResponse<void>> {
     await checkToken()
     await requireAdmin()
-    const params = new URLSearchParams({ behandlingId, klassekode, fom, tom })
+    const params = new URLSearchParams({ behandlingId, klassekode, fom, tom, sakId, fagsystem })
     const response = await fetch(`${Routes.dobbeltutbetalinger}?${params}`, {
         method: 'POST',
         headers: {
